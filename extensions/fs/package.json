@@ -1,0 +1,33 @@
+{
+	"name": "vscode-memfs",
+	"displayName": "MemFS - a file system provider sample",
+	"description": "Showcase for the file system provider API, also useful for testing again document that are not on disk.",
+	"version": "0.0.3",
+	"publisher": "vscode-samples",
+	"private": true,
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Microsoft/vscode-extension-samples"
+	},
+	"engines": {
+		"vscode": "^1.100.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"activationEvents": [
+		"onFileSystem:memfs"
+	],
+	"main": "src/extension.js",
+	"browser": "./src/extension.js",
+	"capabilities": {
+		"virtualWorkspaces": {
+			"supported": true
+		}
+	},
+	"scripts": {},
+	"devDependencies": {
+		"@types/vscode": "^1.100.0"
+	}
+}

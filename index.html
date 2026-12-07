@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="./vs/workbench/workbench.web.main.internal.css">
+        <title>Lev Script Playground</title>
+    </head>
+    <body style="margin: 0; overflow: hidden">
+        <script>
+            const base = new URL('.', location.href);
+
+            globalThis._VSCODE_FILE_ROOT = new URL('./', base).href;
+        </script>
+
+        <script src="./nls.messages.js"></script>
+
+        <script type="module">
+            import { create, URI } from './vs/workbench/workbench.web.main.internal.js';
+
+            (async () => {
+                await import(
+                    new URLSearchParams(window.location.search).get('locale') === 'bg'
+                    ?   './nls.messages.bg.js'
+                    :   './nls.messages.js'
+                );
+
+                console.log({
+                    language: globalThis._VSCODE_NLS_LANGUAGE,
+                    messagesType: typeof globalThis._VSCODE_NLS_MESSAGES,
+                    messagesLength: globalThis._VSCODE_NLS_MESSAGES?.length,
+                    message3795: globalThis._VSCODE_NLS_MESSAGES?.[3795]
+                });
+                
+                const extensions = [
+                    'fs',
+                    'lv/extension',
+                    'json',
+                    'theme-defaults',
+                    'runtime'
+                ].map(v => {
+                    const uri = new URL(`./extensions/${ v }`, document.baseURI);
+                    return {
+                        scheme: uri.protocol.slice(0, -1),
+                        authority: uri.host,
+                        path: uri.pathname.replace(/\/$/, '')
+                    };
+                });
+    
+                const workspaceProvider = {
+                    trusted: true,
+    
+                    workspace: {
+                        folderUri: URI.revive({
+                            scheme: 'memfs',
+                            authority: '',
+                            path: '/project',
+                            query: '',
+                            fragment: ''
+                        })
+                    },
+    
+                    open: async () => false,
+                    hasRemote: () => false
+                };
+                
+                const res = await fetch('/product.json');
+                const productConfiguration = await res.json();
+                
+                create(document.body, {
+                    configurationDefaults: {
+                        'window.commandCenter': false,
+                        'workbench.startupEditor': 'none',
+                        'workbench.colorTheme': 'Dark Modern',
+                        'chat.disableAIFeatures': true,
+                        'workbench.activityBar.location': 'hidden',
+                        "workbench.layoutControl.enabled": false,
+                        "telemetry.telemetryLevel": "off",
+                        "telemetry.feedback.enabled": false,
+                        "telemetry.enableTelemetry": false,
+                        "workbench.navigationControl.enabled": false
+                    },
+                    additionalBuiltinExtensions: extensions,
+                    workspaceProvider,
+                    productConfiguration
+                });
+            })();
+        </script>
+    </body>
+</html>

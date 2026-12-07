@@ -1,0 +1,251 @@
+
+{
+    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+    "name": "Lev Script",
+    "scopeName": "source.lev-script",
+    "patterns": [
+        {
+            "include": "#comments"
+        },
+        {
+            "include": "#strings"
+        },
+        {
+            "include": "#generic-type-declaration"
+        },
+        {
+            "include": "#type-declaration"
+        },
+        {
+            "include": "#type-reference"
+        },
+        {
+            "include": "#builtin-object"
+        },
+        {
+            "include": "#builtin-type"
+        },
+        {
+            "include": "#function-definition"
+        },
+        {
+            "include": "#keywords"
+        },
+        {
+            "include": "#boolean"
+        },
+        {
+            "include": "#function"
+        },
+        {
+            "include": "#property"
+        },
+        {
+            "include": "#number"
+        },
+        {
+            "include": "#operator"
+        },
+        {
+            "include": "#punctuation"
+        },
+		{
+			"name": "variable.other.lev-script",
+			"match": "\\b[a-zA-Z_$][\\w$]*\\b"
+		}
+    ],
+    "repository": {
+        "comments": {
+            "name": "comment.line.number-sign.lev-script",
+            "match": "#.*$"
+        },
+
+        "strings": {
+            "name": "string.quoted.double.lev-script",
+            "begin": "\"",
+            "beginCaptures": {
+                "0": {
+                    "name": "punctuation.definition.string.begin.lev-script"
+                }
+            },
+            "end": "\"",
+            "endCaptures": {
+                "0": {
+                    "name": "punctuation.definition.string.end.lev-script"
+                }
+            },
+            "patterns": [
+                {
+                    "name": "constant.character.escape.lev-script",
+                    "match": "\\\\."
+                }
+            ]
+        },
+
+        "generic-type-declaration": {
+            "begin": "\\b(type)\\s+([a-zA-Z_$][\\w$]*)\\s*(<)",
+            "beginCaptures": {
+                "1": {
+                    "name": "keyword.declaration.type.lev-script"
+                },
+                "2": {
+                    "name": "entity.name.type.lev-script"
+                },
+                "3": {
+                    "name": "punctuation.definition.generic.begin.lev-script"
+                }
+            },
+            "end": ">",
+            "endCaptures": {
+                "0": {
+                    "name": "punctuation.definition.generic.end.lev-script"
+                }
+            },
+            "patterns": [
+                {
+                    "name": "entity.name.type.parameter.lev-script",
+                    "match": "[a-zA-Z_$][\\w$]*"
+                },
+                {
+                    "name": "punctuation.separator.comma.lev-script",
+                    "match": ","
+                }
+            ]
+        },
+
+        "type-declaration": {
+            "name": "meta.type.declaration.lev-script",
+            "match": "\\b(type)\\s+([a-zA-Z_$][\\w$]*)",
+            "captures": {
+                "1": {
+                    "name": "keyword.declaration.type.lev-script"
+                },
+                "2": {
+                    "name": "entity.name.type.lev-script"
+                }
+            }
+        },
+
+        "type-reference": {
+			"patterns": [
+				{
+					"name": "keyword.operator.new.lev-script",
+					"match": "\\bnew\\b"
+				},
+				{
+					"match": "\\btypeof\\b",
+					"name": "keyword.operator.typeof.lev-script"
+				},
+				{
+					"match": "(:\\s*)([a-zA-Z_$][\\w$]*)",
+					"captures": {
+						"1": {
+							"name": "punctuation.separator.type.lev-script"
+						},
+						"2": {
+							"name": "entity.name.type.lev-script"
+						}
+					}
+				},
+				{
+					"begin": "(?<=\\bnew\\s)[a-zA-Z_$][\\w$]*(?=<)",
+					"end": ">",
+					"beginCaptures": {
+						"0": {
+							"name": "entity.name.type.lev-script"
+						}
+					},
+					"patterns": [
+						{
+							"include": "#type-reference"
+						},
+						{
+							"include": "#builtin-type"
+						},
+						{
+							"name": "punctuation.separator.comma.lev-script",
+							"match": ","
+						}
+					]
+				},
+				{
+					"name": "entity.name.type.lev-script",
+					"match": "(?<=\\bnew\\s)[a-zA-Z_$][\\w$]*"
+				}
+			]
+		},
+
+        "builtin-object": {
+            "name": "support.variable.builtin.lev-script",
+            "match": "\\b(?:Console|FS|Math|Parse|Array)\\b"
+        },
+
+        "builtin-type": {
+            "name": "support.type.lev-script",
+            "match": "\\b(?:number|string|boolean|null|function)\\b"
+        },
+
+        "function-definition": {
+            "match": "\\b(fn)\\s+([a-zA-Z_$][\\w$]*)",
+            "captures": {
+                "1": {
+                    "name": "keyword.declaration.function.lev-script"
+                },
+                "2": {
+                    "name": "entity.name.function.lev-script"
+                }
+            }
+        },
+
+        "keywords": {
+			"patterns": [
+				{
+					"name": "storage.type.lev-script",
+					"match": "\\b(?:var|const)\\b"
+				},
+				{
+					"name": "variable.language.lev-script",
+					"match": "\\bthis\\b"
+				},
+				{
+					"name": "keyword.control.lev-script",
+					"match": "\\b(?:if|else|while|return|import)\\b"
+				},
+				{
+					"name": "keyword.other.lev-script",
+					"match": "\\b(?:fn|type|new|typeof)\\b"
+				}
+			]
+		},
+
+        "boolean": {
+            "name": "constant.language.boolean.lev-script",
+            "match": "\\b(?:true|false)\\b"
+        },
+
+        "function": {
+			"name": "entity.name.function.lev-script",
+			"match": "(?<!\\bnew\\s)\\b[a-zA-Z_$][\\w$]*(?=\\s*\\()"
+		},
+
+        "property": {
+            "name": "variable.other.property.lev-script",
+            "match": "\\b[a-zA-Z_$][\\w$]*(?=\\s*:)"
+        },
+
+        "number": {
+            "name": "constant.numeric.lev-script",
+            "match": "\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b"
+        },
+
+        "operator": {
+            "name": "keyword.operator.lev-script",
+            "match": "==|!=|<=|>=|<<|>>|[-+*/%<>&|^!=]"
+        },
+
+        "punctuation": {
+            "name": "punctuation.lev-script",
+            "match": "[{}\\[\\];(),.:]"
+        }
+    }
+}

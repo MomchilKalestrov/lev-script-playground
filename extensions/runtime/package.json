@@ -1,0 +1,71 @@
+{
+    "name": "lv-runtime",
+    "displayName": "Lev-script runtime",
+    "description": "Web runtime for Lev-script.",
+    "author": "Momchil Kalestrov",
+    "browser": "browser.js",
+    "activationEvents": [
+        "onLanguage:lev-script"
+    ],
+    "version": "1.0.0",
+    "engines": {
+        "vscode": "^1.0.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "scripts": {
+        "bundleInterpreter": "esbuild --bundle src/browser.js --external:vscode --minify --outfile=browser.js --format=cjs"
+    },
+    "contributes": {
+        "commands": [
+            {
+                "command": "lv-runtime.runProject",
+                "title": "Run Project",
+                "icon": "$(play)"
+            }
+        ],
+        "menus": {
+            "editor/title": [
+                {
+                    "command": "lv-runtime.runProject",
+                    "group": "navigation@1"
+                }
+            ]
+        },
+        "languages": [
+            {
+                "id": "lev-script",
+                "aliases": [
+                    "Lev-script",
+                    "lev-script"
+                ],
+                "extensions": [
+                    ".lv"
+                ],
+                "configuration": "./language-configuration.json",
+                "icon": {
+                    "light": "./icons/lv-icon-light.svg",
+                    "dark": "./icons/lv-icon-dark.svg"
+                }
+            }
+        ],
+        "grammars": [
+            {
+                "language": "lev-script",
+                "scopeName": "source.lev-script",
+                "path": "./syntaxes/lev-script.tmLanguage.json"
+            }
+        ]
+    },
+    "devDependencies": {
+        "@vscode/vsce": "^4.1.0",
+        "esbuild": "^0.28.2"
+    },
+    "dependencies": {
+        "lev-script": "https://gitlab.com/Momchil_Kalestrov/lev-script/-/jobs/artifacts/1.0.8/raw/publish/lev-script-1.0.8.tgz?job=build",
+        "vscode-languageclient": "^11.0.0",
+        "vscode-languageserver": "^11.0.0",
+        "vscode-languageserver-textdocument": "^1.0.16"
+    }
+}

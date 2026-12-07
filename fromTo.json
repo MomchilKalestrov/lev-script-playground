@@ -1,0 +1,14 @@
+{
+    "vscode/out-vscode-web-min": "publish",
+    "include/*": "publish/",
+    "vscode-web/node_modules": "publish/node_modules",
+    "vscode-web/extensions/theme-defaults": "publish/extensions/theme-defaults",
+    "vscode-web/extensions/json": "publish/extensions/json",
+    "include/media/playground_baby_logo.svg": "publish/media/code-icon.svg",
+    "include/media/playground_dark_monochrome_logo.svg": "publish/media/letterpress-dark.svg",
+    "include/media/playground_hc_dark_monochrome_logo.svg": "publish/media/letterpress-hcDark.svg",
+    "include/media/playground_hc_light_monochrome_logo.svg": "publish/media/letterpress-hcLight.svg",
+    "include/product.json": "publish/product.json",
+    "include/media/favicon.ico": "publish/favicon.ico",
+    "include/extensions/bg-language-pack/nls.messages.bg.js": "publish/nls.messages.bg.js"
+}
